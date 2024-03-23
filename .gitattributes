@@ -1,3 +1,4 @@
+/data filter=lfs diff=lfs merge=lfs -text
 top_10000_1960-now.csv filter=lfs diff=lfs merge=lfs -text
 universal_top_spotify_songs.csv filter=lfs diff=lfs merge=lfs -text
 world_country_and_usa_states_latitude_and_longitude_values.csv filter=lfs diff=lfs merge=lfs -text
