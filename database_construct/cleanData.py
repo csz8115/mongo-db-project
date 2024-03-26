@@ -8,9 +8,9 @@ country_col = db["countries"]
 location_col = db["locations"]
 
 # Path to the csv files 
-song_path = "C:/Users/Steve/OneDrive/Documents/College/Junior/Contemp Database/Projects/mongo-project-rick-rolls/data/top_10000_1960-now.csv"
-country_path = "C:/Users/Steve/OneDrive/Documents/College/Junior/Contemp Database/Projects/mongo-project-rick-rolls/data/universal_top_spotify_songs.csv"
-location_path = "C:/Users/Steve/OneDrive/Documents/College/Junior/Contemp Database/Projects/mongo-project-rick-rolls/data/world_country_and_usa_states_latitude_and_longitude_values.csv"
+song_path = "data/top_10000_1960-now.csv"
+country_path = "data/universal_top_spotify_songs.csv"
+location_path = "data/world_country_and_usa_states_latitude_and_longitude_values.csv"
 
 # Import csv and delimit using ","
 songs_df = pd.read_csv(song_path, delimiter = ',' ) 
