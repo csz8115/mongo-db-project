@@ -1,13 +1,13 @@
 import express from "express";
 import cors from "cors";
-import records from "./routes/record.js";
+import search from "./routes/search.js";
 
 const PORT = 5050;
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use("/record", records);
+app.use("/search", search);
 
 // start the Express server
 app.listen(PORT, () => {
