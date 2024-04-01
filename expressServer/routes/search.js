@@ -3,22 +3,36 @@ import db from "../db/conn.js";
 
 const router = express.Router();
 
-// search 
-router.get("/:input", async (req, res) => {
-  res.send().status(200);
-});
-
-// localSearch
-router.get("/localSearch/:input", async (req, res) => {
+// Search
+router.get("/song/:input", async (req, res) => {
   const input = req.params.input;
-  let collection = await db.collection("music");
-  let results = await collection.find({'Track Name': new RegExp('.*'+ input +'.*', 'i')}).toArray();
+  const collection = await db.collection("music");
+  const results = await collection.aggregate([
+    { $match: { "Track Name": new RegExp(".*" + input + ".*", "i") } },
+    { $match: { Popularity: { $gt: 0 } } },
+    {
+      $lookup: {
+        from: "countries",
+        localField: "Track Name",
+        foreignField: "name",
+        as: "countryInfo",
+      },
+    },
+    {
+      $unwind: {
+        path: "$countryInfo",
+      },
+    },
+    {
+      $lookup: {
+        from: "locations",
+        localField: "countryInfo.country",
+        foreignField: "country_code",
+        as: "locational",
+      },
+    },
+  ]).toArray();
   res.send(results).status(200);
-});
-
-// nameSearch
-router.get("/nameSearch/:input", async (req, res) => {
-  res.send().status(200);
 });
 
 export default router;
