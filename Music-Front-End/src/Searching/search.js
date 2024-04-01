@@ -12,19 +12,40 @@ function search(input){
         locations = db.getCollection('locations'),
         countries = db.getCollection('countries');
 
-    // Create cursor and array to hold search results
-    let cursor;
+    // Create array to hold search results
     let j = new Array();
 
-    cursor = music.find(
-    { 'Track Name': new RegExp('.*'+ input +'.*', 'i') }
-    ).forEach(doc => {
+    /*
+        Match the music - "Track Name" -> 
+        countries - "name" , countries - "country" -> 
+        locations - "country_code" , locations "longitude" & "lattitude"
+    */
+
+    music.aggregate([
+        { $match: { 'Track Name': new RegExp('.*'+ input +'.*', 'i') } },
+        { $match: {'Popularity': { $gt: 0 }}},
+        { $lookup: {
+            from: "countries",
+            localField: "Track Name", 
+            foreignField: "name", 
+            as: "countryInfo"
+        }},
+        { $unwind: {
+            path: "$countryInfo"
+        }}, 
+        { $lookup: {
+            from: "locations",
+            localField: "countryInfo.country", 
+            foreignField: "country_code", 
+            as: "locational"
+        }}
+    ]).forEach(doc => {
         j.push(JSON.stringify(doc));
-    });
+    })
 
     conn.close()    // Close connection to DB
 
     return j; 
 }
 
-print(search("Justified"))
+export default search; 
