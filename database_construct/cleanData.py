@@ -1,8 +1,11 @@
 import pandas as pd
 from pymongo import MongoClient
 
+# Connect to the database and authenticate
+client = MongoClient('mongodb://UserAdmin:student@localhost:27017')
+db = client['MusicDB']
+
 # Connect to the database and collections
-db = MongoClient().MusicDB
 music_col = db["music"]
 country_col = db["countries"]
 location_col = db["locations"]
