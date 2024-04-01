@@ -22,12 +22,6 @@ function search(input){
         locations - "country_code" , locations "longitude" & "lattitude"
     */
 
-    cursor = music.find(
-    { 'Track Name': new RegExp('.*'+ input +'.*', 'i') }
-    ).forEach(doc => {
-        j.push(JSON.stringify(doc));
-    });
-
     aggregation = music.aggregate([
         { $match: { 'Track Name': new RegExp('.*'+ input +'.*', 'i') } },
         { $match: {'Popularity': { $gt: 0 }}},
@@ -55,4 +49,4 @@ function search(input){
     return j; 
 }
 
-print(search("Justified"))
+export default search; 
