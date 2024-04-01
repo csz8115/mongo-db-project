@@ -46,7 +46,9 @@ function search(input){
             foreignField: "country_code", 
             as: "locational"
         }}
-    ])
+    ]).forEach(doc => {
+        j.push(JSON.stringify(doc));
+    })
 
     conn.close()    // Close connection to DB
 
