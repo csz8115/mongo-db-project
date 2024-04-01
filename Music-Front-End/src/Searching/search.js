@@ -12,8 +12,7 @@ function search(input){
         locations = db.getCollection('locations'),
         countries = db.getCollection('countries');
 
-    // Create cursor and array to hold search results
-    let cursor, aggregation;
+    // Create array to hold search results
     let j = new Array();
 
     /*
@@ -22,7 +21,7 @@ function search(input){
         locations - "country_code" , locations "longitude" & "lattitude"
     */
 
-    aggregation = music.aggregate([
+    music.aggregate([
         { $match: { 'Track Name': new RegExp('.*'+ input +'.*', 'i') } },
         { $match: {'Popularity': { $gt: 0 }}},
         { $lookup: {
