@@ -68,11 +68,13 @@ function searchCountry(input) {
                 }
             }
         },
-        {
+        {   
+            // Put aggregation into a temp collection
             $out: "temporary_location"
         }
     ])
 
+    // Get the temp collection
     const temporary_location = db.collection('temporary_location');
     temporary_location.createIndex({ location: "2dsphere" });
     temporary_location.find(
@@ -90,6 +92,9 @@ function searchCountry(input) {
     ).forEach(doc => {
         musicNearCountry.push(JSON.stringify(doc));
     });
+
+    // Drop the temp collection \
+    temporary_location.drop();
     conn.close()    // Close connection to DB
 
     return musicNearCountry;
