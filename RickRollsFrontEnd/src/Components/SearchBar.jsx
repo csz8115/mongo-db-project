@@ -1,7 +1,11 @@
 import { useState } from "react";
 import Test from "./test";
 import { TextField } from "@mui/material";
-import {Button} from "@mui/material";
+import {Button, Container} from "@mui/material";
+
+const style = {
+    margin: '1rem',
+}
 
 const SearchBar = () => {
   const [currentInput, setCurrentInput] = useState('');
@@ -16,13 +20,17 @@ const SearchBar = () => {
   };
 
   const handleButtonClick = () => {
+    if (currentInput === "") {
+        alert("Please enter a search term");
+        return;
+    }
     setInputToSend(currentInput);
     setButtonClicked(true); // Update state to indicate button has been clicked
     console.log("Clicked");
   };
 
   return (
-    <div>
+    <Container>
       <TextField // Assuming you want to use MUI TextField
         type="text"
         value={currentInput}
@@ -34,11 +42,12 @@ const SearchBar = () => {
         variant="contained"
         color="primary"
         onClick={handleButtonClick}
+        sx={style}
       >
         Search
       </Button>
-      {buttonClicked && <Test path={inputToSend} />} {/* Conditionally render Test component */}
-    </div>
+      {buttonClicked && <Test path={inputToSend}></Test>} {/* Conditionally render Test component */}
+    </Container>
   );
 };
 

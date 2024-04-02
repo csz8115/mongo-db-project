@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Box from "@mui/material/Box";
+import Card from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
@@ -25,7 +25,7 @@ export default function MongoModal(props) {
   return (
     <div>
       <Button onClick={handleOpen}>
-        <img src={props["Album Image URL"]} alt="Album Art" />
+        <img src={props["doc"]["Album Image URL"]} alt="Album Art" />
       </Button>
       <Modal
         open={open}
@@ -33,22 +33,25 @@ export default function MongoModal(props) {
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
       >
-        <Box sx={style}>
-          <Typography id="modal-modal-title" variant="h3" component="h2">
-            {props["Track Name"]}
+        <Card sx={style}>
+          <Typography id="modal-modal-title" variant="h4" component="h4">
+            {props["doc"]["Track Name"]}
           </Typography>
-          <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-            Artist Name(s): {props["Artist Name(s)"]} <br />
-            Album Name: {props["Album Name"]} <br />
-            Release Date:{props["Album Release Date"]} <br />
-            Track Duration: {props["Track Duration (ms)"]} ms <br />
-            Popularity: {props["Popularity"]} <br />
-            Genres: {props["Artist Genres"]} <br />
-            Label: {props["Label"]} <br />
-            Country: {props["locational"][0]["country"]} <br />
-            Coordinates: {props["locational"][0]["longitude"]} , {props["locational"][0]["latitude"]} <br />
+          <Typography id="modal-modal-description" sx={{ fontWeight: 'light', fontSize: 14, mt:0 }}>
+          {props["doc"]["Album Name"]}
+          <br/>
+          {props["doc"]["Artist Name(s)"]}
           </Typography>
-        </Box>
+          <Typography id="modal-modal-description" sx={{ mt: 1 }}>
+            Release Date: {props["doc"]["Album Release Date"]} <br />
+            Track Duration: {props["doc"]["Track Duration (ms)"]} ms <br />
+            Popularity: {props["doc"]["Popularity"]} <br />
+            Genres: {props["doc"]["Artist Genres"]} <br />
+            Label: {props["doc"]["Label"]} <br />
+            Country: {props["doc"]["locational"][0]["country"]} <br />
+            Coordinates: {props["doc"]["locational"][0]["longitude"]} , {props["doc"]["locational"][0]["latitude"]} <br />
+          </Typography>
+        </Card>
       </Modal>
     </div>
   );

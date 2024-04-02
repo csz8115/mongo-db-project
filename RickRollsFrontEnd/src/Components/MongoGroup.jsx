@@ -1,20 +1,30 @@
 import React from "react";
 import MongoModal from "./MongoModal";
+import { Container } from "@mui/material";
 
 const MongoGroup = ({ data }) => { // Destructure 'data' from props
+    const style = {
+        display: 'flex',
+        flexDirection: 'col',
+        gap: '2rem',
+        justifyContent: 'center',
+        backgroundColor: 'lightblue',
+        padding: '2rem',
+        color: 'black',
+      }
 
     console.log("Data" + data);
     return (
-        <div>
+        <Container sx={style}>
             {/* Map through data and render a div for each data point */}
             {data.map((item, index) => 
                 <div key={index}> {/* Use index as key */}
-                    <p>Track Name: {item["Track Name"]}</p>
-                    <p>Artist Name: {item["Artist Name(s)"]}</p>
+                    <p>Track Name: {item["doc"]["Track Name"]}</p>
+                    <p>Artist Name: {item["doc"]["Artist Name(s)"]}</p>
                     <MongoModal {...item} />
                 </div>
             )}
-        </div>
+        </Container>
     );
 };
 

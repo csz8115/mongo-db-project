@@ -6,14 +6,22 @@ import Test from './Components/test'
 import MongoModal from './Components/MongoModal.jsx'
 import MongoGroup from './Components/MongoGroup.jsx'
 import SearchBar from './Components/SearchBar.jsx'
+import { Container } from '@mui/material'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const style = {
+    display: 'flex',
+    flexDirection: 'col',
+    gap: '2rem',
+    justifyContent: 'center',
+    backgroundColor: 'lightblue',
+    padding: '2rem',
+  }
 
   return (
-    <>
+    <Container sx={style}>
       <SearchBar></SearchBar>
-    </>
+    </Container>
   )
 }
 
