@@ -25,7 +25,6 @@ function searchCountry(input) {
         coords = new Array();
         coords.push(coordinates.longitude);
         coords.push(coordinates.latitude);
-        print(`Coordinates for ` + input + `: ` + coords);
     } else {
         return 'Country not found';
     }
@@ -43,7 +42,7 @@ function searchCountry(input) {
                 from: 'countries',
                 localField: 'country',
                 foreignField: ' country_code',
-                as: 'countryData'
+                as: 'countryInfo'
             }
         },
         {
@@ -63,8 +62,23 @@ function searchCountry(input) {
         {
             $addFields: {
                 "location": {
-                    type: "Point",
-                    coordinates: [`$locational.longitude`, `$locational.latitude`]
+                    $cond: {
+                    if: { $or: [
+                      { $eq: [ "$longitude", ""] },
+                      { $eq: [ "$latitude", ""] }
+                    ]},
+                    then: null,
+                    else: {
+                      type: "Point",
+                      coordinates: [ "$longitude", "$latitude" ] // not longitude is first
+                    }
+                  }
+                
+                
+                // {
+                //     type: "Point",
+                //     coordinates: [`$locational.longitude`, `$locational.latitude`]
+                // }
                 }
             }
         },
