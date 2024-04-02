@@ -36,7 +36,6 @@ function searchCountry(input) {
 
     music.aggregate([
         // Might need to uncomment, but not sure if this works yet
-        // { $match: { 'country': new RegExp('.*' + input + '.*', 'i') } },
         {
             $lookup: {
                 from: 'countries',
@@ -50,6 +49,7 @@ function searchCountry(input) {
                 path: "$countryInfo"
             }
         },
+        { $match: { 'country': new RegExp('.*' + input + '.*', 'i') } },
         {
             $lookup: {
                 from: "locations",
