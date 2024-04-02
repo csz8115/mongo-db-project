@@ -34,8 +34,8 @@ function searchCountry(input) {
     */
 
     music.aggregate([
-        // { $match: { 'Track Name': new RegExp('.*' + input + '.*', 'i') } },
-        // { $match: { 'Popularity': { $gt: 0 } } },
+        // Might need to uncomment, but not sure if this works yet
+        // { $match: { 'country': new RegExp('.*' + input + '.*', 'i') } },
         {
             $lookup: {
                 from: 'countries',
