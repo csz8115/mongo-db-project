@@ -41,7 +41,14 @@ function search(input){
         }},
         { $unwind: {
             path: "$locational"
-        }}
+        }},
+        {$group: {
+            _id: "$Artist Name(s)", // Group by Track Name to ensure distinctness
+            doc: { $first: "$$ROOT" }, // Use the first document encountered in each group for subsequent stages
+            Popularity: { $first: "$Popularity" }, // Keep the first Popularity encountered
+            countryCodes: { $addToSet: "$countryInfo.country" }, // Accumulate all unique country codes into a list
+            locationalInfo: { $addToSet: "$locational" }, // Accumulate all locational info into a list
+          }}
     ]).forEach(doc => {
         j.push(JSON.stringify(doc));
     })
