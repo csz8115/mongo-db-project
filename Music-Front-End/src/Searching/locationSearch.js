@@ -75,7 +75,7 @@ function searchCountry(input) {
     ])
 
     // Get the temp collection
-    const temporary_location = db.collection('temporary_location');
+    const temporary_location = db.getCollection('temporary_location');
     temporary_location.createIndex({ location: "2dsphere" });
     temporary_location.find(
         {
