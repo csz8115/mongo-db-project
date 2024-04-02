@@ -5,7 +5,7 @@ import { Container } from "@mui/material";
 const MongoGroup = ({ data }) => { // Destructure 'data' from props
     const style = {
         display: 'flex',
-        flexDirection: 'col',
+        flexDirection: 'column',
         gap: '2rem',
         justifyContent: 'center',
         backgroundColor: 'lightblue',

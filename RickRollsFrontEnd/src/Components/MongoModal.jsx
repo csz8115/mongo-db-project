@@ -43,13 +43,13 @@ export default function MongoModal(props) {
           {props["doc"]["Artist Name(s)"]}
           </Typography>
           <Typography id="modal-modal-description" sx={{ mt: 1 }}>
-            Release Date: {props["doc"]["Album Release Date"]} <br />
-            Track Duration: {props["doc"]["Track Duration (ms)"]} ms <br />
-            Popularity: {props["doc"]["Popularity"]} <br />
-            Genres: {props["doc"]["Artist Genres"]} <br />
-            Label: {props["doc"]["Label"]} <br />
-            Country: {props["doc"]["locational"][0]["country"]} <br />
-            Coordinates: {props["doc"]["locational"][0]["longitude"]} , {props["doc"]["locational"][0]["latitude"]} <br />
+          <p>Release Date: {props["doc"]["Album Release Date"]} </p>
+            <p>Track Duration: {props["doc"]["Track Duration (ms)"]} ms </p>
+            <p>Popularity: {props["doc"]["Popularity"]} </p>
+            <p>Genres: {props["doc"]["Artist Genres"]} </p>
+            <p>Label: {props["doc"]["Label"]} </p>
+            <p>Country: {props["doc"]["locational"][0]["country"]} </p>
+            <p>Coordinates: {props["doc"]["locational"][0]["longitude"]} , {props["doc"]["locational"][0]["latitude"]} </p>
           </Typography>
         </Card>
       </Modal>
