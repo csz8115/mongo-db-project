@@ -1,18 +1,43 @@
-import TextField from "@mui/material/TextField";
-import Button from "@mui/material/Button";
-import { useState, useEffect } from "react";
-import test from "./Components/Test";
+import { useState } from "react";
+import Test from "./test";
+import { TextField } from "@mui/material";
+import {Button} from "@mui/material";
 
 const SearchBar = () => {
-  const [search, setSearch] = useState("");
-  const [submit, setSubmit] = useState(false);
-        
+  const [currentInput, setCurrentInput] = useState('');
+  const [inputToSend, setInputToSend] = useState('');
+  const [buttonClicked, setButtonClicked] = useState(false); // Added state to track button click
+
+  const handleInputChange = (e) => {
+    setCurrentInput(e.target.value);
+    if(buttonClicked) { // Reset buttonClicked if user types again after clicking
+      setButtonClicked(false);
+    }
+  };
+
+  const handleButtonClick = () => {
+    setInputToSend(currentInput);
+    setButtonClicked(true); // Update state to indicate button has been clicked
+    console.log("Clicked");
+  };
 
   return (
     <div>
-        
-      <Button variant="contained" color="primary" onClick={setSubmit(true)}/>
-      <Test path={search} />
+      <TextField // Assuming you want to use MUI TextField
+        type="text"
+        value={currentInput}
+        onChange={handleInputChange}
+        variant="outlined"
+        label="Search"
+      />
+      <Button // Using MUI Button
+        variant="contained"
+        color="primary"
+        onClick={handleButtonClick}
+      >
+        Search
+      </Button>
+      {buttonClicked && <Test path={inputToSend} />} {/* Conditionally render Test component */}
     </div>
   );
 };
