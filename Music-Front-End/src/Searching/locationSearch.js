@@ -82,7 +82,7 @@ function searchCountry(input) {
                 $near: {
                     $geometry: {
                         type: "Point",
-                        coordinates: [coordinates.longitude, coordinates.latitude]
+                        coordinates: coords
                     },
                     $maxDistance: 100000 // in meters
                 }
