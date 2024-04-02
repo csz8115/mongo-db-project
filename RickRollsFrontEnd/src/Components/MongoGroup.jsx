@@ -10,6 +10,8 @@ const MongoGroup = ({ data }) => { // Destructure 'data' from props
             {data.map((item, index) => 
                 <div key={index}> {/* Use index as key */}
                     <p>Track Name: {item["Track Name"]}</p>
+                    <p>Artist Name: {item["Artist Name(s)"]}</p>
+                    <MongoModal {...item} />
                 </div>
             )}
         </div>

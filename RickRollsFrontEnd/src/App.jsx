@@ -5,13 +5,14 @@ import './App.css'
 import Test from './Components/test'
 import MongoModal from './Components/MongoModal.jsx'
 import MongoGroup from './Components/MongoGroup.jsx'
+import SearchBar from './Components/SearchBar.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <Test></Test>
+      <SearchBar></SearchBar>
     </>
   )
 }
