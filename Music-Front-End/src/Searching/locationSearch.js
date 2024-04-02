@@ -23,6 +23,7 @@ function searchCountry(input) {
     );
     if( coordinates ) {
         coords = `[${ coordinates.longitude }, ${ coordinates.latitude }]`;
+        print(`Coordinates for ` + input + `: ` + coords);
     } else {
         return 'Country not found';
     }
@@ -61,10 +62,7 @@ function searchCountry(input) {
             $addFields: {
                 "location": {
                     type: "Point",
-                    coordinates: [
-                        "$locational.longitude",
-                        "$locational.latitude"
-                    ]
+                    coordinates: coords
                 }
             }
         },
@@ -72,11 +70,12 @@ function searchCountry(input) {
             // Put aggregation into a temp collection
             $out: "temporary_location"
         }
-    ])
+    ]);
 
     // Get the temp collection
     const temporary_location = db.getCollection('temporary_location');
     temporary_location.createIndex({ location: "2dsphere" });
+    print(temporary_location.findOne());
     temporary_location.find(
         {
             location: {
