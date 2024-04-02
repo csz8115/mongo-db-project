@@ -67,8 +67,15 @@ function searchCountry(input) {
                     ]
                 }
             }
+        },
+        {
+            $out: "temporary_location"
         }
-    ]).find(
+    ])
+
+    const temporary_location = db.collection('temporary_location');
+    temporary_location.createIndex({ location: "2dsphere" });
+    temporary_location.find(
         {
             location: {
                 $near: {
@@ -76,11 +83,10 @@ function searchCountry(input) {
                         type: "Point",
                         coordinates: [coordinates.longitude, coordinates.latitude]
                     },
-                    $maxDistance: 10000 // in meters
+                    $maxDistance: 100000 // in meters
                 }
             }
-        },
-        { _id: 0, id: 1, fromUserName: 1, location: 1, text: 1 }
+        }
     ).forEach(doc => {
         musicNearCountry.push(JSON.stringify(doc));
     });
