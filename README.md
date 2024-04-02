@@ -5,8 +5,11 @@ Our project was about popular songs on spotify.
 ## Directions to Run 
 
 ### Run Front-End 
+navigate to the RickRollsFrontEnd folder and run this command  - npm run dev
 
 ### Run Express Server 
+
+navigate to the express server folder and run this command - node server.js
 
 ## Technology Stack
 
