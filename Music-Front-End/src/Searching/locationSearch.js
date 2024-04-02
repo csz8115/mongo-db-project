@@ -93,7 +93,8 @@ function searchCountry(input) {
         musicNearCountry.push(JSON.stringify(doc));
     });
 
-    // Drop the temp collection \
+    // Drop the temp collection
+    // temporary_location.deleteMany( {} );
     temporary_location.drop();
     conn.close()    // Close connection to DB
 
