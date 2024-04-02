@@ -1,3 +1,0 @@
-function searchOther(input) {
-    
-}

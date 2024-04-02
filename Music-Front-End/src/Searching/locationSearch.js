@@ -19,9 +19,9 @@ function searchCountry(input) {
     let musicNearCountry = new Array();
 
     let coordinates = locations.findOne(
-        {country: input}
+        { country: input }
     );
-    if( coordinates ) {
+    if (coordinates) {
         coords = new Array();
         coords.push(coordinates.longitude);
         coords.push(coordinates.latitude);
@@ -29,20 +29,16 @@ function searchCountry(input) {
         return 'Country not found';
     }
 
-    /*
-        Match the music - "Track Name" -> 
-        countries - "name" , countries - "country" -> 
-        locations - "country_code" , locations "longitude" & "lattitude"
-    */
     const temporary_location = db.getCollection('temporary_location');
     music.aggregate([
-        // Might need to uncomment, but not sure if this works yet
+        // { $match: { 'Track Name': new RegExp('.*' + input + '.*', 'i') } },
+        // { $match: { 'Popularity': { $gt: 0 } } },
         {
             $lookup: {
-                from: 'countries',
-                localField: 'country',
-                foreignField: ' country_code',
-                as: 'countryInfo'
+                from: "countries",
+                localField: "Track Name",
+                foreignField: "name",
+                as: "countryInfo"
             }
         },
         {
@@ -50,7 +46,6 @@ function searchCountry(input) {
                 path: "$countryInfo"
             }
         },
-        { $match: { 'country': new RegExp('.*' + input + '.*', 'i') } },
         {
             $lookup: {
                 from: "locations",
@@ -60,45 +55,55 @@ function searchCountry(input) {
             }
         },
         {
-            $addFields: {
-                "location": {
-                    $cond: {
-                    if: { $or: [
-                      { $eq: [ "$longitude", ""] },
-                      { $eq: [ "$latitude", ""] }
-                    ]},
-                    then: null,
-                    else: {
-                      type: "Point",
-                      coordinates: [ "$longitude", "$latitude" ] // not longitude is first
-                    }
-                  }
-                
-                
-                // {
-                //     type: "Point",
-                //     coordinates: [`$locational.longitude`, `$locational.latitude`]
-                // }
-                }
+            $unwind: {
+                path: "$locational"
             }
         },
         {
             $group: {
-                _id: {
-                    TrackName: "$Track Name",
-                    ArtistName: "$Artist Name(s)"
-                },
+                _id: "$Artist Name(s)", // Group by Track Name to ensure distinctness
+                doc: { $first: "$$ROOT" }, // Use the first document encountered in each group for subsequent stages
+                Popularity: { $first: "$Popularity" }, // Keep the first Popularity encountered
+                countryCodes: { $addToSet: "$countryInfo.country" }, // Accumulate all unique country codes into a list
+                locationalInfo: { $addToSet: "$locational" }, // Accumulate all locational info into a list
             }
-        },
-        {   
-            // Put aggregation into a temp collection
-            $out: "$temporary_location"
         }
-    ]);
+    ]).forEach(doc => {
+        temporary_location.insertOne(doc);
+    })
 
-    // Get the temp collection
+    temporary_location.locational.updateMany(
+        {},
+        [
+            {
+                $set: {
+                    location: {
+                        $cond: {
+                            if: {
+                                $or: [
+                                    { $eq: ["$doc.locational.longitude", ""] },
+                                    { $eq: ["$doc.locational.latitude", ""] }
+                                ]
+                            },
+                            then: null,
+                            else: {
+                                type: "Point",
+                                coordinates: [
+                                    { $arrayElemAt: ["$doc.locational.longitude", 0] },
+                                    { $arrayElemAt: ["$doc.locational.latitude", 0] }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                $unset: ["longitude", "latitude"] // remove original properties
+            }
+        ]
+    );
+
     temporary_location.createIndex({ location: "2dsphere" });
-    print(temporary_location.findOne());
     temporary_location.find(
         {
             location: {
@@ -116,9 +121,9 @@ function searchCountry(input) {
     });
 
     // Drop the temp collection
-    // temporary_location.deleteMany( {} );
+    temporary_location.deleteMany( {} );
     temporary_location.drop();
-    conn.close()    // Close connection to DB
+    conn.close();
 
     return musicNearCountry;
 }
