@@ -38,6 +38,9 @@ function search(input){
             localField: "countryInfo.country", 
             foreignField: "country_code", 
             as: "locational"
+        }},
+        { $unwind: {
+            path: "$locational"
         }}
     ]).forEach(doc => {
         j.push(JSON.stringify(doc));

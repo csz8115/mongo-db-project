@@ -38,10 +38,10 @@ function searchCountry(input) {
         // { $match: { 'Popularity': { $gt: 0 } } },
         {
             $lookup: {
-                from: "countries",
-                localField: "Track Name",
-                foreignField: "name",
-                as: "countryInfo"
+                from: 'countries',
+                localField: 'country',
+                foreignField: ' country_code',
+                as: 'countryData'
             }
         },
         {
