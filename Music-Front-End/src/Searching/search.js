@@ -23,39 +23,38 @@ function search(input){
 
     music.aggregate([
         { $match: { 'Track Name': new RegExp('.*'+ input +'.*', 'i') } },
-        { $match: {'Popularity': { $gt: 0 }}},
         { $lookup: {
             from: "countries",
-            localField: "Track Name", 
-            foreignField: "name", 
+            let: { trackName: "$Track Name" },
+            pipeline: [
+                { $match: { $expr: { $eq: ["$name", "$$trackName"] } } }
+            ],
             as: "countryInfo"
         }},
-        { $unwind: {
-            path: "$countryInfo"
-        }}, 
+        { $unwind: { path: "$countryInfo" }},
         { $lookup: {
             from: "locations",
-            localField: "countryInfo.country", 
-            foreignField: "country_code", 
+            let: { countryCode: "$countryInfo.country" },
+            pipeline: [
+                { $match: { $expr: { $eq: ["$country_code", "$$countryCode"] } } }
+            ],
             as: "locational"
         }},
-        { $unwind: {
-            path: "$locational"
-        }},
-        {$group: {
-            _id: "$Artist Name(s)", // Group by Track Name to ensure distinctness
-            doc: { $first: "$$ROOT" }, // Use the first document encountered in each group for subsequent stages
-            Popularity: { $first: "$Popularity" }, // Keep the first Popularity encountered
-            countryCodes: { $addToSet: "$countryInfo.country" }, // Accumulate all unique country codes into a list
-            locationalInfo: { $addToSet: "$locational" }, // Accumulate all locational info into a list
-          }}
+        { $unwind: { path: "$locational" }},
+        { $group: {
+            _id: "$Artist Name(s)",
+            doc: { $first: "$$ROOT" },
+            Popularity: { $first: "$Popularity" },
+            countryCodes: { $addToSet: "$countryInfo.country" },
+            locationalInfo: { $addToSet: "$locational" }
+        }}
     ]).forEach(doc => {
         j.push(JSON.stringify(doc));
-    })
-
-    conn.close()    // Close connection to DB
-
-    return j; 
-}
-
-export default search; 
+    });
+    
+    conn.close(); // Close connection to DB
+    
+    return j;
+}        
+print(search("without"));
+// export default search; 
