@@ -14,14 +14,18 @@ function App() {
     flexDirection: 'col',
     gap: '2rem',
     justifyContent: 'center',
-    backgroundColor: 'lightblue',
+    backgroundColor: 'white',
     padding: '2rem',
   }
 
   return (
+    <>
+    <h1 id='head'>MusicDB</h1>
     <Container sx={style}>
       <SearchBar></SearchBar>
     </Container>
+    </>
+    
   )
 }
 

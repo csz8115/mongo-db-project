@@ -8,9 +8,11 @@ const MongoGroup = ({ data }) => { // Destructure 'data' from props
         flexDirection: 'column',
         gap: '2rem',
         justifyContent: 'center',
-        backgroundColor: 'lightblue',
+        backgroundColor: '#1ED760',
         padding: '2rem',
         color: 'black',
+        fontSize: '20px',
+        fontWeight: "bold"
       }
 
     console.log("Data" + data);

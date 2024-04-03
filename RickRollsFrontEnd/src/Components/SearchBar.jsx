@@ -36,7 +36,7 @@ const SearchBar = () => {
         value={currentInput}
         onChange={handleInputChange}
         variant="outlined"
-        label="Search"
+        label="Search for song title"
       />
       <Button // Using MUI Button
         variant="contained"
