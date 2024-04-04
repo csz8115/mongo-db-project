@@ -7,7 +7,6 @@ import MongoModal from './Components/MongoModal.jsx'
 import MongoGroup from './Components/MongoGroup.jsx'
 import SearchBar from './Components/SearchBar.jsx'
 import { Container } from '@mui/material'
-import LocationSearchBar from './Components/LocationSearchBar.jsx'
 
 function App() {
   const style = {
@@ -25,9 +24,6 @@ function App() {
     <Container sx={style}>
       <SearchBar></SearchBar>
     </Container>
-      <Container sx={style}>
-        <LocationSearchBar></LocationSearchBar>
-      </Container>
     </>
     
   )

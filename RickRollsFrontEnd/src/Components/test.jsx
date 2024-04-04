@@ -4,13 +4,8 @@ import useQuery from '../Hooks/useQuery';
 import MongoGroup from './MongoGroup'; 
 import beeMovie from '../assets/beeMovie.gif';
 
-const Test = ({val} ,{path}) => {
-    if(val === "location") {
-        var { data, isLoading, error } = useQuery("/search/location/" + path);
-    } else {
-        var { data, isLoading, error } = useQuery("/search/song/" + path);
-    }
-    
+const Test = ({path}) => {
+    const { data, isLoading, error } = useQuery("/search/song/" + path);
 
     return (
         <>
