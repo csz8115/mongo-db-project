@@ -1,11 +1,11 @@
 const CommentSection = ({comments}) => {
     return (
         <section>
+        <h3>Comments:</h3>
         {comments.map((comment, index) => {
             return (
-                <div key={index}>
-                    <p>{comment}</p>
-                </div>)
+                    <p key={index}>{comment}</p>
+                    )
         })}
         </section>
     )

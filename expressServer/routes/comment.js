@@ -34,7 +34,7 @@ router.post("/add", async (req, res) => {
             }
         }
     } catch (error) {
-        res.send("Error adding or appending comment:", 500);
+        res.send("Error adding or appending comment:", 404);
     }
 });
 

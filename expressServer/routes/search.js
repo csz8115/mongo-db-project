@@ -1,7 +1,16 @@
 import express from "express";
 import db from "../db/conn.js";
+import { ObjectId } from "mongodb";
 
 const router = express.Router();
+
+// Comments  
+router.get("/comments/:input", async (req, res) => {
+  const input = new ObjectId(req.params.input);
+  const coll = await db.collection("music");
+  const results = await coll.findOne({ _id: input });
+  res.send(results).status(200);
+});
 
 // Search
 router.get("/song/:input", async (req, res) => {
