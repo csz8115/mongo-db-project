@@ -1,8 +1,11 @@
-import { useState } from "react";
 import Card from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
+import AddComment from "./AddComment";
+import CommentSection from "./CommentSection";
+import { useState, useEffect } from "react";
+import axios from "axios";
 
 const style = {
   position: "absolute",
@@ -19,8 +22,21 @@ const style = {
 
 export default function MongoModal(props) {
   const [open, setOpen] = useState(false);
+  const [comments, setComments] = useState([]); // [comment1, comment2, ...
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+
+  useEffect(() => {
+    if (props["doc"]["comments"]) {
+      setComments(props["doc"]["comments"]);
+    }
+  }, []);
+
+  // useEffect(() => {
+  //   if (comments > 0) {
+  //     axios.get("http://localhost:5050/search/comments/" + props["doc"]["_id"]).then((res) => {setComments(res.data.comments);}); // [comment1, comment2, ...
+  //   }
+  // }, [comments]);
 
   return (
     <div>
@@ -51,6 +67,8 @@ export default function MongoModal(props) {
             <p>Country: {props["doc"]["locational"][0]["country"]} </p>
             <p>Coordinates: {props["doc"]["locational"][0]["longitude"]} , {props["doc"]["locational"][0]["latitude"]} </p>
           </Typography>
+          {comments && <CommentSection comments={comments} />}
+          <AddComment id={props["doc"]["_id"]} />
         </Card>
       </Modal>
     </div>

@@ -28,9 +28,9 @@ We took all the CSV file data from our source and selected only the data points 
 
 ### Database Document Counts
 
-countries - ### Documents 
-locations - ### Documents 
-Music - ### Documents 
+- countries - 521377 Documents 
+- locations - 245 Documents 
+- Music - 9999 Documents 
 
 ## Variety
 

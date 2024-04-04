@@ -37,4 +37,3 @@ print(result, "\n3")
 result = music_col.insert_many(songs.to_dict('records'))
 result = country_col.insert_many(countries.to_dict('records'))
 result = location_col.insert_many(locations.to_dict('records'))
-
