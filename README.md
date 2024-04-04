@@ -17,7 +17,7 @@ navigate to the express server folder (loacted on the desktop) and run this comm
 - **Database**: [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/)
 - **Frontend Framework**: [React](https://reactjs.org/)
 
-We chose this technology stack because we were familiar with these technologies
+For the Backend Framework we decided on Node.js and Express since this option provides a simple and efficient way to create a RESTful API. Node.js also has MongoClient which is the offical MongoDB driver for Node making querying very simple. Express also requires minimal setup and can easily be configured to a wide variety of needs. This API allows us to send JSON data that can be consumed by our React Application. We decided upon React for our frontend because of its many useful features and due to the fact that we have prior experience working with react.  
 ## Process
 
 ### Database Loading
