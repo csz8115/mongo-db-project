@@ -1,15 +1,15 @@
 # Project Title
 
-Our project was about popular songs on spotify.
+Our project was about the top 10000 popular songs on spotify and what countries they were popular in.
 
 ## Directions to Run 
 
 ### Run Front-End 
-navigate to the RickRollsFrontEnd folder and run this command  - npm run dev
+navigate to the RickRollsFrontEnd folder (loacted on the desktop) and run this command  - **npm run dev**
 
 ### Run Express Server 
 
-navigate to the express server folder and run this command - node server.js
+navigate to the express server folder (loacted on the desktop) and run this command - **node server.js**
 
 ## Technology Stack
 
@@ -17,12 +17,12 @@ navigate to the express server folder and run this command - node server.js
 - **Database**: [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/)
 - **Frontend Framework**: [React](https://reactjs.org/)
 
-We chose this technology stack because we were familiar with these technologies and wanted more experience in using them.
+We chose this technology stack because we were familiar with these technologies
 ## Process
 
 ### Database Loading
 
-We took all the CSV file data from our source and selected only the data points that we were going to use. Then, we created a MongoDB and loaded each CSV file into its own collection.
+We took all the CSV file data from our source and selected only the data points that we were going to use.We did this by creating a python script that would only select the indexes we wanted and load those indexes into our Mongo Database.
 
 ## Volume
 
@@ -38,7 +38,9 @@ We took all the CSV file data from our source and selected only the data points 
 
 - Term 1: Riptide 
 - Term 2: Without
+- Term 3: Without Me
+- Term 4: Sunflower
 
 ## Bells and Whistles
 
-The components of our database were a challenge to create, but we ended up really liking the result.
+No further add on were made since we had difficultys with other parts of our system.
