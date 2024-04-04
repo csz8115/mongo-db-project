@@ -11,6 +11,7 @@ function search(input){
         music = db.getCollection('music'),
         locations = db.getCollection('locations'),
         countries = db.getCollection('countries');
+        search = db.getCollection('locSearch')
 
     // Create array to hold search results
     let j = new Array();
