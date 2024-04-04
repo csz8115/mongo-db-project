@@ -10,14 +10,13 @@ router.get("/song/:input", async (req, res) => {
   const results = await collection
     .aggregate([
       { $match: { "Track Name": new RegExp(".*" + input + ".*", "i") } },
+      { $match: { Popularity: { $gt: 0 } } },
       {
         $lookup: {
           from: "countries",
-          let: { trackName: "$Track Name" },
-          pipeline: [
-              { $match: { $expr: { $eq: ["$name", "$$trackName"] } } }
-          ],
-          as: "countryInfo"
+          localField: "Track Name",
+          foreignField: "name",
+          as: "countryInfo",
         },
       },
       {
@@ -28,20 +27,18 @@ router.get("/song/:input", async (req, res) => {
       {
         $lookup: {
           from: "locations",
-          let: { countryCode: "$countryInfo.country" },
-          pipeline: [
-              { $match: { $expr: { $eq: ["$country_code", "$$countryCode"] } } }
-          ],
-          as: "locational"
+          localField: "countryInfo.country",
+          foreignField: "country_code",
+          as: "locational",
         },
       },
       {
         $group: {
-          _id: "$Artist Name(s)",
-          doc: { $first: "$$ROOT" },
-          Popularity: { $first: "$Popularity" },
-          countryCodes: { $addToSet: "$countryInfo.country" },
-          locationalInfo: { $addToSet: "$locational" }
+          _id: "$Artist Name(s)", // Group by Track Name to ensure distinctness
+          doc: { $first: "$$ROOT" }, // Use the first document encountered in each group for subsequent stages
+          Popularity: { $first: "$Popularity" }, // Keep the first Popularity encountered
+          countryCodes: { $addToSet: "$countryInfo.country" }, // Accumulate all unique country codes into a list
+          locationalInfo: { $addToSet: "$locational" }, // Accumulate all locational info into a list
         },
       },
     ])

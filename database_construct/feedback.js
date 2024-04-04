@@ -1,3 +1,4 @@
+
 // Function to add or append a comment to a song document in the music collection
 function addOrAppendComment(trackId, commentText) {
 
@@ -8,14 +9,10 @@ function addOrAppendComment(trackId, commentText) {
 
         // Check if the collection contains a document with the given trackId
         const existingDocument = music.findOne({ _id: trackId });
+        console.log(existingDocument)
 
-        if (!existingDocument) {
-            // If the document doesn't exist, insert a new document with the comment field
-            music.insertOne({ _id: trackId, comments: [commentText] });
-            console.log("New comment document inserted successfully.");
-        } else {
             // If the document exists, check if it contains a comments field
-            if (!existingDocument.comments) {
+            if (existingDocument.comments === undefined) {
                 // If comments field doesn't exist, create it and add the comment
                 music.updateOne(
                     { _id: trackId },
@@ -30,7 +27,7 @@ function addOrAppendComment(trackId, commentText) {
                 );
                 console.log("Comment appended to existing field successfully.");
             }
-        }
+
     } catch (error) {
         console.error("Error adding or appending comment:", error);
     }

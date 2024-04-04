@@ -3,6 +3,8 @@ import Card from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
+import AddComment from "./AddComment";
+import CommentSection from "./CommentSection";
 
 const style = {
   position: "absolute",
@@ -51,6 +53,8 @@ export default function MongoModal(props) {
             <p>Country: {props["doc"]["locational"][0]["country"]} </p>
             <p>Coordinates: {props["doc"]["locational"][0]["longitude"]} , {props["doc"]["locational"][0]["latitude"]} </p>
           </Typography>
+          {props["doc"]["comments"] && <CommentSection comments={props["doc"]["comments"]} />}
+          <AddComment id={props["doc"]["_id"]} />
         </Card>
       </Modal>
     </div>
